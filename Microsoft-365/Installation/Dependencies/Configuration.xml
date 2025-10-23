@@ -1,0 +1,139 @@
+<!--
+  Microsoft 365 Office Deployment Tool Configuration
+  Created: 2025-10-15
+  Modified: 2025-10-17
+
+  Description:
+    Office Deployment Tool configuration for Microsoft 365 Apps for enterprise.
+    Configured for 64-bit installation on the Current Channel with automatic
+    updates enabled. Excludes certain applications and automatically removes
+    legacy MSI-based Office installations.
+
+  Documentation:
+    https://config.office.com - Interactive configuration builder
+    https://aka.ms/odt - Download Office Deployment Tool
+-->
+
+<Configuration>
+
+  <!--
+    INSTALLATION SETTINGS
+  -->
+  <Add OfficeClientEdition="64" Channel="Current" MigrateArch="TRUE">
+    <!--
+      OfficeClientEdition: 64-bit installation
+      Channel: Current (stable release channel)
+      MigrateArch: Upgrades 32-bit applications to 64-bit if applicable
+    -->
+
+    <!--
+      Product ID Options:
+        O365ProPlusRetail    - Microsoft 365 Apps for enterprise
+                               (E3, E5, Apps for Enterprise, GCC G3/G5)
+        O365BusinessRetail   - Microsoft 365 Apps for business
+                               (Business Standard, Business Premium)
+    -->
+    <Product ID="O365ProPlusRetail">
+      <Language ID="en-us" />
+
+      <!--
+        Excluded Applications:
+        The following apps will NOT be installed with Microsoft 365.
+        Remove any ExcludeApp lines below to include those applications.
+
+        Available Application IDs:
+          Access               - Microsoft Access database application
+          Excel                - Microsoft Excel spreadsheet application
+          Groove               - OneDrive for Business sync client
+          Lync                 - Skype for Business communication tool
+          OneDrive             - OneDrive consumer sync client
+          OneNote              - Microsoft OneNote note-taking app
+          Outlook              - Microsoft Outlook classic email client
+          OutlookForWindows    - New Outlook (modern Outlook client)
+          PowerPoint           - Microsoft PowerPoint presentation app
+          Publisher            - Microsoft Publisher (deprecated 2026-10-14)
+          Teams                - Microsoft Teams (no longer installed via ODT)
+          Word                 - Microsoft Word document editor
+      -->
+      <ExcludeApp ID="Groove" />
+      <ExcludeApp ID="Lync" />
+      <ExcludeApp ID="OneNote" />
+      <ExcludeApp ID="OutlookForWindows" />
+      <!--
+        Note: Classic Outlook is still installed.
+        OutlookForWindows exclusion prevents the new Outlook from installing.
+      -->
+    </Product>
+  </Add>
+
+  <!--
+    LICENSING AND BEHAVIOR SETTINGS
+  -->
+
+  <!--
+    SharedComputerLicensing:
+      Set to "1" for shared/multi-user workstations (e.g., RDS, Terminal Server)
+      Set to "0" for dedicated single-user workstations
+  -->
+  <Property Name="SharedComputerLicensing" Value="0" />
+
+  <!--
+    FORCEAPPSHUTDOWN:
+      Automatically closes Microsoft apps before installation
+      Set to "TRUE" for silent installations
+      Set to "FALSE" to prompt user to close applications
+  -->
+  <Property Name="FORCEAPPSHUTDOWN" Value="TRUE" />
+
+  <!--
+    DeviceBasedLicensing:
+      Set to "1" for device-based licensing (rare scenarios)
+      Set to "0" for user-based licensing (standard)
+  -->
+  <Property Name="DeviceBasedLicensing" Value="0" />
+
+  <!--
+    SCLCacheOverride:
+      Only relevant when SharedComputerLicensing is enabled
+      Set to "1" to allow licensing token roaming (stored in user profile)
+      Set to "0" to store licensing token locally on the machine
+  -->
+  <Property Name="SCLCacheOverride" Value="0" />
+
+  <!--
+    UPDATE SETTINGS
+  -->
+
+  <!--
+    Enabled: Set to "TRUE" to enable automatic updates from Microsoft
+    Updates are delivered through the configured Channel (Current)
+  -->
+  <Updates Enabled="TRUE" />
+
+  <!--
+    LEGACY OFFICE REMOVAL
+  -->
+
+  <!--
+    RemoveMSI:
+      Automatically uninstalls all legacy MSI-based Microsoft Office products
+      Remove this element to preserve existing Office installations
+  -->
+  <RemoveMSI />
+
+  <!--
+    USER INTERFACE SETTINGS
+  -->
+
+  <!--
+    Display Level:
+      "None" - Silent installation with no UI or splash screen
+      "Full" - Shows installation progress and UI
+
+    AcceptEULA:
+      "TRUE" - Automatically accepts End User License Agreement
+      "FALSE" - Prompts user to accept EULA during installation
+  -->
+  <Display Level="None" AcceptEULA="TRUE" />
+
+</Configuration>
